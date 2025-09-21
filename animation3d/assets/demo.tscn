@@ -1,0 +1,74 @@
+[gd_scene load_steps=14 format=3 uid="uid://c3ujabfacvpp5"]
+
+[ext_resource type="Script" uid="uid://cx7od4eo88j5a" path="res://assets/demo.gd" id="1_amuei"]
+[ext_resource type="PackedScene" uid="uid://dnyf5wt8h0m5x" path="res://assets/girl.tscn" id="1_s02n5"]
+[ext_resource type="PackedScene" uid="uid://b8h66f8gk1fpc" path="res://assets/Small Building.glb" id="3_3xmef"]
+[ext_resource type="PackedScene" uid="uid://uoulhs0jsy17" path="res://assets/Large Building.glb" id="4_ehoep"]
+[ext_resource type="PackedScene" uid="uid://ws5bdylaxhli" path="res://assets/Small House.glb" id="5_50wl6"]
+[ext_resource type="PackedScene" uid="uid://1k60bkuewafx" path="res://assets/Stop sign.glb" id="6_yqfd4"]
+[ext_resource type="PackedScene" uid="uid://cxdi5cmq54d7n" path="res://assets/Town House.glb" id="7_p3yuf"]
+[ext_resource type="PackedScene" uid="uid://thgrjwvwxdrg" path="res://assets/Tree.glb" id="8_th64v"]
+[ext_resource type="PackedScene" uid="uid://dqljyyxqe4g27" path="res://assets/Bus.glb" id="9_ehoep"]
+[ext_resource type="PackedScene" uid="uid://b0whto0l8671r" path="res://assets/CAR Model.glb" id="10_yqfd4"]
+[ext_resource type="PackedScene" uid="uid://bgrwsqdtsl4fa" path="res://assets/Village Market.glb" id="11_p3yuf"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_amuei"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e6to4"]
+albedo_color = Color(0.324561, 0.844034, 3.85046e-07, 1)
+
+[node name="Node3D" type="Node3D"]
+script = ExtResource("1_amuei")
+
+[node name="Walking" parent="." instance=ExtResource("1_s02n5")]
+
+[node name="Walking2" parent="." instance=ExtResource("1_s02n5")]
+transform = Transform3D(1, 0, 0, 0, 0.99975, 0.0223558, 0, -0.0223558, 0.99975, 4.28554, 0, 0)
+
+[node name="Walking3" parent="." instance=ExtResource("1_s02n5")]
+transform = Transform3D(1, 0, 0, 0, 0.99975, 0.0223558, 0, -0.0223558, 0.99975, 8.67201, 0, 0)
+
+[node name="Walking4" parent="." instance=ExtResource("1_s02n5")]
+transform = Transform3D(1, 0, 0, 0, 0.99975, 0.0223558, 0, -0.0223558, 0.99975, -4.02676, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.99897, -0.0360586, -0.027552, 0.0370472, 0.998656, 0.0362546, 0.0262077, -0.0372379, 0.998963, 2.54913, 5.84489, 18.9922)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(50, 0, 0, 0, 50, 0, 0, 0, 50, 0, 0, 0)
+mesh = SubResource("PlaneMesh_amuei")
+surface_material_override/0 = SubResource("StandardMaterial3D_e6to4")
+
+[node name="Small Building" parent="." instance=ExtResource("3_3xmef")]
+transform = Transform3D(-9.04053, 0, -4.27421, 0, 10, 0, 4.27421, 0, -9.04053, -16.8052, 0, -9.57795)
+
+[node name="Large Building" parent="." instance=ExtResource("4_ehoep")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, -6.15576, 0, -19.0876)
+
+[node name="Small House" parent="." instance=ExtResource("5_50wl6")]
+transform = Transform3D(-7.88773, 0, 6.14684, 0, 10, 0, -6.14684, 0, -7.88773, 25.0761, 5.80524, -22.2403)
+
+[node name="Stop sign" parent="." instance=ExtResource("6_yqfd4")]
+transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, -10.6053, 0, 1.34023)
+
+[node name="Root Scene" parent="." instance=ExtResource("7_p3yuf")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 9.20559, 0, -34.5835)
+
+[node name="Root Scene2" parent="." instance=ExtResource("8_th64v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.369974, 0, -22.7328)
+
+[node name="Root Scene3" parent="." instance=ExtResource("8_th64v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.1273, 0, -26.3198)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.955513, -0.053716, 0.290017, -0.179406, -0.886312, 0.426924, 0.234113, -0.459962, -0.85652, 0, 1.9133, -2.03265)
+shadow_enabled = true
+
+[node name="Bus2" parent="." instance=ExtResource("9_ehoep")]
+transform = Transform3D(-0.00438634, 0, 0.0999038, 0, 0.1, 0, -0.0999038, 0, -0.00438634, -19.1406, 0, 5.71953)
+
+[node name="CAR Model" parent="." instance=ExtResource("10_yqfd4")]
+transform = Transform3D(-0.000109258, 3.4906e-05, 0.0199997, 0, 0.02, -3.49066e-05, -0.0199997, -1.90691e-07, -0.000109258, 12.4912, -0.0298157, 5.43723)
+
+[node name="Root Scene4" parent="." instance=ExtResource("11_p3yuf")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 26.1241, 0.757786, -9.32302)
